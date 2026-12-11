@@ -115,10 +115,257 @@ const GROUPS=[
 [{name:'判断与认知',words:[['discern','v.','辨别；识别','discern subtle differences','辨别细微差异'],['assumption','n.','假设；想当然的看法','question an assumption','质疑一个假设'],['belie','v.','掩盖；与表象不符','his calm voice belied his anxiety','他平静的声音掩盖了内心焦虑'],['take for granted','phr.','视为理所当然','take convenience for granted','把便利视为理所当然']]},
 {name:'研究与验证',words:[['corroborate','v.','证实；印证','corroborate the findings','印证研究结果'],['establish','v.','确立；证实；建立','establish a causal link','证实因果联系'],['isolate','v.','隔离；单独分析','isolate the effects of age','单独分析年龄的影响'],['generalize','v.','推广；概括；泛化','generalize the results','将结果推广']]},
 {name:'证据与可靠性',words:[['validity','n.','有效性；合理性','question the validity of a study','质疑研究的有效性'],['unsubstantiated','adj.','未经证实的；缺乏依据的','an unsubstantiated claim','一个缺乏依据的说法'],['credible','adj.','可信的','credible evidence','可信的证据'],['warrant','v./n.','使有正当理由；依据','warrant further investigation','值得进一步调查']]},
-{name:'权衡与代价',words:[['outweigh','v.','比……更重要；超过','the benefits outweigh the costs','收益超过成本'],['at the expense of','phr.','以牺牲……为代价','growth at the expense of health','以健康为代价的增长'],['trade-off','n.','权衡；取舍','a trade-off between cost and quality','成本与质量之间的权衡'],['compromise','v./n.','妥协；损害；折中','compromise the quality','损害质量']]}]
+{name:'权衡与代价',words:[['outweigh','v.','比……更重要；超过','the benefits outweigh the costs','收益超过成本'],['at the expense of','phr.','以牺牲……为代价','growth at the expense of health','以健康为代价的增长'],['trade-off','n.','权衡；取舍','a trade-off between cost and quality','成本与质量之间的权衡'],['compromise','v./n.','妥协；损害；折中','compromise the quality','损害质量']]}],
+[
+  {
+    "name": "消极与犹疑",
+    "words": [
+      [
+        "indifferent",
+        "adj.",
+        "漠不关心的；不在乎的",
+        "be indifferent to the outcome",
+        "对结果漠不关心"
+      ],
+      [
+        "ambivalent",
+        "adj.",
+        "矛盾的；态度不明确的",
+        "feel ambivalent about the proposal",
+        "对该提议持矛盾态度"
+      ],
+      [
+        "pessimistic",
+        "adj.",
+        "悲观的",
+        "be pessimistic about the prospects",
+        "对前景感到悲观"
+      ],
+      [
+        "reluctant",
+        "adj.",
+        "不情愿的；勉强的",
+        "be reluctant to accept the change",
+        "不情愿接受改变"
+      ]
+    ]
+  },
+  {
+    "name": "评价与立场",
+    "words": [
+      [
+        "controversial",
+        "adj.",
+        "有争议的",
+        "a controversial policy",
+        "一项有争议的政策"
+      ],
+      [
+        "biased",
+        "adj.",
+        "有偏见的；偏向一方的",
+        "a biased assessment",
+        "有偏见的评估"
+      ],
+      [
+        "rational",
+        "adj.",
+        "理性的；合乎理性的",
+        "make a rational decision",
+        "作出理性决定"
+      ],
+      [
+        "justified",
+        "adj.",
+        "合理的；正当的；有充分理由的",
+        "the concern is justified",
+        "这一担忧是有道理的"
+      ]
+    ]
+  },
+  {
+    "name": "观点与困境",
+    "words": [
+      [
+        "assertion",
+        "n.",
+        "断言；明确的主张",
+        "challenge an unsupported assertion",
+        "质疑缺乏依据的断言"
+      ],
+      [
+        "consensus",
+        "n.",
+        "共识；一致意见",
+        "reach a broad consensus",
+        "达成广泛共识"
+      ],
+      [
+        "misconception",
+        "n.",
+        "错误观念；误解",
+        "a common misconception",
+        "一种常见的错误观念"
+      ],
+      [
+        "dilemma",
+        "n.",
+        "两难困境",
+        "face an ethical dilemma",
+        "面临伦理上的两难困境"
+      ]
+    ]
+  },
+  {
+    "name": "逻辑判断",
+    "words": [
+      [
+        "inevitable",
+        "adj.",
+        "不可避免的",
+        "an inevitable consequence",
+        "不可避免的后果"
+      ],
+      [
+        "plausible",
+        "adj.",
+        "看似合理的；貌似可信的",
+        "a plausible explanation",
+        "一种看似合理的解释"
+      ],
+      [
+        "arbitrary",
+        "adj.",
+        "随意的；武断的",
+        "an arbitrary decision",
+        "一个武断的决定"
+      ],
+      [
+        "substantial",
+        "adj.",
+        "大量的；实质性的；相当大的",
+        "a substantial improvement",
+        "显著的改善"
+      ]
+    ]
+  }
+],
+[
+  {
+    "name": "阻碍与不利行为",
+    "words": [
+      [
+        "hamper",
+        "v.",
+        "阻碍；妨碍",
+        "hamper economic growth",
+        "阻碍经济增长"
+      ],
+      [
+        "neglect",
+        "v./n.",
+        "忽视；疏忽",
+        "neglect the needs of others",
+        "忽视他人的需求"
+      ],
+      [
+        "impose",
+        "v.",
+        "强加；施加；征收",
+        "impose restrictions on travel",
+        "对出行施加限制"
+      ]
+    ]
+  },
+  {
+    "name": "促进与缓解",
+    "words": [
+      [
+        "facilitate",
+        "v.",
+        "促进；使便利",
+        "facilitate communication",
+        "促进沟通"
+      ],
+      [
+        "alleviate",
+        "v.",
+        "缓解；减轻",
+        "alleviate financial pressure",
+        "缓解经济压力"
+      ]
+    ]
+  },
+  {
+    "name": "因果与构成",
+    "words": [
+      [
+        "attribute",
+        "v.",
+        "把……归因于……",
+        "attribute the decline to rising costs",
+        "将下降归因于成本上涨"
+      ],
+      [
+        "constitute",
+        "v.",
+        "构成；组成",
+        "constitute a serious threat",
+        "构成严重威胁"
+      ],
+      [
+        "entail",
+        "v.",
+        "涉及；必然导致；使成为必要",
+        "entail considerable risks",
+        "必然涉及相当大的风险"
+      ],
+      [
+        "implication",
+        "n.",
+        "暗示；潜在影响；可能的后果",
+        "the long-term implications of the policy",
+        "该政策的长期潜在影响"
+      ]
+    ]
+  },
+  {
+    "name": "努力与认可",
+    "words": [
+      [
+        "acknowledge",
+        "v.",
+        "承认；认可；确认",
+        "acknowledge the limitations",
+        "承认局限性"
+      ],
+      [
+        "strive",
+        "v.",
+        "努力；力求",
+        "strive to improve efficiency",
+        "努力提高效率"
+      ],
+      [
+        "commend",
+        "v.",
+        "称赞；表扬",
+        "commend their efforts",
+        "称赞他们的努力"
+      ],
+      [
+        "endeavor",
+        "v./n.",
+        "努力；尝试",
+        "endeavor to meet the deadline",
+        "努力赶上截止日期"
+      ]
+    ]
+  }
+]
 ];
-const TITLES=['听力核心词汇','听力选项高频','听力与选项辨析'];
-const STEP_LIMITS=[72,64,64], KEY='cet6-word-solitaire-v1';
+const TITLES=['听力核心词汇','听力选项高频','听力与选项辨析','态度与逻辑判断','听力高频动词'];
+const STEP_LIMITS=[72,64,64,72,64], KEY='cet6-word-solitaire-v1';
 const ICONS={crown:'<svg viewBox="0 0 32 28" aria-hidden="true"><path d="M3 7l7 5 6-10 6 10 7-5-3 15H6z" stroke-linejoin="round"/><path d="M6 26h20" stroke-linecap="round" stroke-width="3"/></svg>',hint:'<svg viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M8 15a7 7 0 1 1 8 0l-1 3H9z"/><path d="M12 2V0"/></svg>',undo:'<svg viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M3 9h10a7 7 0 0 1 0 14" transform="translate(0 -1)"/></svg>',reset:'<svg viewBox="0 0 24 24"><path d="M20 7a9 9 0 1 0 1 8M20 2v6h-6"/></svg>',review:'<svg viewBox="0 0 24 24"><path d="M4 4h13a3 3 0 0 1 3 3v14H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm0 14h16M8 8h8m-8 4h6"/></svg>',temp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v8m-4-4h8"/></svg>'};
 const $=id=>document.getElementById(id);const clone=x=>JSON.parse(JSON.stringify(x));const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const bank=GROUPS.map((groups,l)=>{const out={};groups.forEach((g,k)=>{out['c'+k]={id:'c'+k,kind:'crown',group:k,text:g.name};g.words.forEach((w,j)=>{const id='w'+k+'_'+j;out[id]={id,kind:'word',group:k,text:w[0],pos:w[1],meaning:w[2],example:w[3],translation:w[4]}})});return out});
@@ -176,7 +423,7 @@ function hint(){if(s.status!=='playing'){showResult();return}const h=findHint();
 function openModal(html,kind=''){modalKind=kind;$('modal').innerHTML='<button class="close" data-action="close" aria-label="关闭">×</button>'+html;$('overlay').hidden=false;document.body.style.overflow='hidden';$('modal').querySelector('.close').focus({preventScroll:true})}
 function closeModal(){if($('overlay').hidden)return;$('overlay').hidden=true;document.body.style.overflow='';modalKind=''}
 function showMeaning(id){const c=card(id);if(!c||c.kind!=='word')return;note(id,'look');openModal(`<div class="meaning"><div class="sub" id="modalTitle">单词释义 · 不扣步数</div><div class="headword">${esc(c.text)}</div><div class="pos">${esc(c.pos)}</div><div class="cn">${esc(c.meaning)}</div><div class="example">${esc(c.example)}<span>${esc(c.translation)}</span></div><button class="modal-btn" data-action="close">继续游戏</button></div>`,'meaning')}
-function showMenu(){openModal(`<h2 id="modalTitle">听力冲刺 · 关卡</h2><p class="sub">首版 ${bank.reduce((n,b)=>n+Object.values(b).filter(x=>x.kind==='word').length,0)} 个词汇/短语 · 错题优先，按主题分类。</p><div class="levelpick">${TITLES.map((t,i)=>`<button class="${i===s.level?'current':''}" data-action="level" data-level="${i}"><span>第 ${i+1} 关 · ${t}<br><small>${wordsCount(i)} 词 · 4 类${profile.finished.includes(i)?' · 已通关':''}</small></span><span>${i===s.level?'当前':'›'}</span></button>`).join('')}</div><button class="modal-btn alt" data-action="help">玩法说明</button>`,'menu')}
+function showMenu(){openModal(`<h2 id="modalTitle">听力冲刺 · 关卡</h2><p class="sub">共 ${bank.reduce((n,b)=>n+Object.values(b).filter(x=>x.kind==='word').length,0)} 个词汇/短语 · 错题优先，按主题分类。</p><div class="levelpick">${TITLES.map((t,i)=>`<button class="${i===s.level?'current':''}" data-action="level" data-level="${i}"><span>第 ${i+1} 关 · ${t}<br><small>${wordsCount(i)} 词 · 4 类${profile.finished.includes(i)?' · 已通关':''}</small></span><span>${i===s.level?'当前':'›'}</span></button>`).join('')}</div><button class="modal-btn alt" data-action="help">玩法说明</button>`,'menu')}
 function showHelp(){openModal(`<h2 id="modalTitle">玩法说明</h2><ol class="help"><li>点击牌库抽牌，抽完可回收弃牌继续抽。</li><li>带皇冠的中文类别牌，只能放进空的皇冠槽。</li><li>普通英文牌可移到对应类别皇冠，也可叠到同类普通牌或空列。</li><li>抓住可移动的同类牌组中的任一张，默认移动整个连续同类牌组；未翻开或不同类的牌不会移动。拖近合法目标会高亮并吸附，松手即可放置。</li><li>长按英文牌约半秒查释义和常见搭配，查词不扣步数。</li><li>临时槽可暂存一张普通牌，抽牌与合法移动每次消耗一步；错误尝试不扣步，但会记入复习。</li><li>收集完本关所有单词即通关。提示、撤回与复习均可免费使用。</li></ol><button class="modal-btn" data-action="close">开始游戏</button>`,'help')}
 function startLevel(l){s=newGame(l);history=[];selected=null;hintMarks=[];closeModal();persist();render()}
 function showReset(){openModal(`<h2 id="modalTitle">重开本关？</h2><p class="sub">牌局将恢复初始布局，查词和错词记录会保留。</p><button class="modal-btn" data-action="restart">重新开始</button><button class="modal-btn alt" data-action="close">取消</button>`,'reset')}
