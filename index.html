@@ -104,271 +104,1645 @@
 'use strict';
 // 本词库为精简练习，不宣称为官方词频榜。
 const GROUPS=[
-[{name:'不满与冲突',words:[['indignation','n.','愤慨；义愤','express indignation at the decision','对这一决定表示愤慨'],['resentment','n.','怨恨；不满','cause widespread resentment','引起普遍不满'],['dispute','n./v.','争端；争议；质疑','resolve a land dispute','解决土地争端'],['escalate','v.','升级；加剧','the conflict escalated','冲突加剧了'],['frustration','n.','挫败感；沮丧','a sense of frustration','一种挫败感']]},
-{name:'沟通与主张',words:[['mediate','v.','调解；斡旋','mediate a dispute','调解争端'],['eloquent','adj.','雄辩的；富有表现力的','an eloquent speaker','一位能言善辩的演讲者'],['articulate','v./adj.','清晰表达；表达清楚的','articulate ideas clearly','清晰表达观点'],['advocate','v./n.','倡导；支持者','advocate a new approach','倡导一种新方法'],['negotiate','v.','谈判；协商','negotiate an agreement','协商达成协议']]},
-{name:'保持与提升',words:[['preserve','v.','保持；保护；保存','preserve human creativity','保持人类创造力'],['enhance','v.','增强；提高','enhance creativity','增强创造力'],['sustain','v.','维持；支撑','sustain economic growth','维持经济增长'],['foster','v.','促进；培养','foster innovation','促进创新'],['reinforce','v.','加强；巩固','reinforce existing beliefs','强化既有观念']]},
-{name:'工作与取舍',words:[['automation','n.','自动化','automation threatens jobs','自动化威胁就业岗位'],['wage','n.','工资；报酬','put jobs and wages at risk','使工作岗位与工资面临风险'],['prioritize','v.','优先考虑','prioritize personal well-being','优先考虑个人福祉'],['tedious','adj.','冗长乏味的','a tedious task','一项乏味的任务'],['laborious','adj.','费力的；艰苦的','a laborious process','一个费力的过程']]}],
-[{name:'积极与认可',words:[['endorse','v.','认可；公开支持','endorse the proposal','认可这一提议'],['optimistic','adj.','乐观的','be optimistic about the future','对未来持乐观态度'],['appreciate','v.','欣赏；感激；理解','appreciate the benefits','认识到其益处'],['promising','adj.','有希望的；前景良好的','a promising approach','一种有前景的方法']]},
-{name:'否定与质疑',words:[['dismiss','v.','不予理会；驳回；解雇','dismiss the claim','驳回这一说法'],['skeptical','adj.','持怀疑态度的','be skeptical of the claim','对这一说法持怀疑态度'],['challenge','v./n.','质疑；挑战','challenge conventional assumptions','质疑传统假设'],['undermine','v.','削弱；损害','undermine public confidence','削弱公众信心']]},
-{name:'因果与影响',words:[['trigger','v./n.','引发；诱因','trigger a change','引发变化'],['mitigate','v.','缓解；减轻','mitigate the negative effects','缓解负面影响'],['exacerbate','v.','使恶化；加剧','exacerbate the problem','加剧问题'],['contribute','v.','促成；贡献','contribute to the decline','导致衰退（因素之一）']]},
-{name:'方案与可行性',words:[['feasible','adj.','可行的','a feasible solution','一个可行的解决方案'],['tentative','adj.','暂定的；不确定的','a tentative plan','一项暂定计划'],['preliminary','adj.','初步的','preliminary findings','初步研究结果'],['actionable','adj.','可付诸行动的','actionable advice','可落实的建议']]}],
-[{name:'判断与认知',words:[['discern','v.','辨别；识别','discern subtle differences','辨别细微差异'],['assumption','n.','假设；想当然的看法','question an assumption','质疑一个假设'],['belie','v.','掩盖；与表象不符','his calm voice belied his anxiety','他平静的声音掩盖了内心焦虑'],['take for granted','phr.','视为理所当然','take convenience for granted','把便利视为理所当然']]},
-{name:'研究与验证',words:[['corroborate','v.','证实；印证','corroborate the findings','印证研究结果'],['establish','v.','确立；证实；建立','establish a causal link','证实因果联系'],['isolate','v.','隔离；单独分析','isolate the effects of age','单独分析年龄的影响'],['generalize','v.','推广；概括；泛化','generalize the results','将结果推广']]},
-{name:'证据与可靠性',words:[['validity','n.','有效性；合理性','question the validity of a study','质疑研究的有效性'],['unsubstantiated','adj.','未经证实的；缺乏依据的','an unsubstantiated claim','一个缺乏依据的说法'],['credible','adj.','可信的','credible evidence','可信的证据'],['warrant','v./n.','使有正当理由；依据','warrant further investigation','值得进一步调查']]},
-{name:'权衡与代价',words:[['outweigh','v.','比……更重要；超过','the benefits outweigh the costs','收益超过成本'],['at the expense of','phr.','以牺牲……为代价','growth at the expense of health','以健康为代价的增长'],['trade-off','n.','权衡；取舍','a trade-off between cost and quality','成本与质量之间的权衡'],['compromise','v./n.','妥协；损害；折中','compromise the quality','损害质量']]}],
-[
+ [
   {
-    "name": "消极与犹疑",
-    "words": [
-      [
-        "indifferent",
-        "adj.",
-        "漠不关心的；不在乎的",
-        "be indifferent to the outcome",
-        "对结果漠不关心"
-      ],
-      [
-        "ambivalent",
-        "adj.",
-        "矛盾的；态度不明确的",
-        "feel ambivalent about the proposal",
-        "对该提议持矛盾态度"
-      ],
-      [
-        "pessimistic",
-        "adj.",
-        "悲观的",
-        "be pessimistic about the prospects",
-        "对前景感到悲观"
-      ],
-      [
-        "reluctant",
-        "adj.",
-        "不情愿的；勉强的",
-        "be reluctant to accept the change",
-        "不情愿接受改变"
-      ]
+   "name": "不满与冲突",
+   "words": [
+    [
+     "indignation",
+     "n.",
+     "愤慨；义愤",
+     "express indignation at the decision",
+     "对这一决定表示愤慨",
+     "",
+     "ˌɪndɪɡˈneɪʃən"
+    ],
+    [
+     "resentment",
+     "n.",
+     "怨恨；不满",
+     "cause widespread resentment",
+     "引起普遍不满",
+     "",
+     "rɪˈzentmənt"
+    ],
+    [
+     "dispute",
+     "n./v.",
+     "争端；争议；质疑",
+     "resolve a land dispute",
+     "解决土地争端",
+     "",
+     "dɪˈspjuːt"
+    ],
+    [
+     "escalate",
+     "v.",
+     "升级；加剧",
+     "the conflict escalated",
+     "冲突加剧了",
+     "",
+     "ˈeskəleɪt"
+    ],
+    [
+     "frustration",
+     "n.",
+     "挫败感；沮丧",
+     "a sense of frustration",
+     "一种挫败感",
+     "",
+     "frʌˈstreɪʃən"
     ]
+   ]
   },
   {
-    "name": "评价与立场",
-    "words": [
-      [
-        "controversial",
-        "adj.",
-        "有争议的",
-        "a controversial policy",
-        "一项有争议的政策"
-      ],
-      [
-        "biased",
-        "adj.",
-        "有偏见的；偏向一方的",
-        "a biased assessment",
-        "有偏见的评估"
-      ],
-      [
-        "rational",
-        "adj.",
-        "理性的；合乎理性的",
-        "make a rational decision",
-        "作出理性决定"
-      ],
-      [
-        "justified",
-        "adj.",
-        "合理的；正当的；有充分理由的",
-        "the concern is justified",
-        "这一担忧是有道理的"
-      ]
+   "name": "沟通与主张",
+   "words": [
+    [
+     "mediate",
+     "v.",
+     "调解；斡旋",
+     "mediate a dispute",
+     "调解争端",
+     "",
+     "ˈmiːdieɪt"
+    ],
+    [
+     "eloquent",
+     "adj.",
+     "雄辩的；富有表现力的",
+     "an eloquent speaker",
+     "一位能言善辩的演讲者",
+     "",
+     "ˈeləkwənt"
+    ],
+    [
+     "articulate",
+     "v./adj.",
+     "清晰表达；表达清楚的",
+     "articulate ideas clearly",
+     "清晰表达观点",
+     "",
+     "ɑːrˈtɪkjəleɪt (v.); ɑːrˈtɪkjələt (adj.)"
+    ],
+    [
+     "advocate",
+     "v./n.",
+     "倡导；支持者",
+     "advocate a new approach",
+     "倡导一种新方法",
+     "",
+     "ˈædvəkeɪt (v.); ˈædvəkət (n.)"
+    ],
+    [
+     "negotiate",
+     "v.",
+     "谈判；协商",
+     "negotiate an agreement",
+     "协商达成协议",
+     "",
+     "nɪˈɡoʊʃieɪt"
     ]
+   ]
   },
   {
-    "name": "观点与困境",
-    "words": [
-      [
-        "assertion",
-        "n.",
-        "断言；明确的主张",
-        "challenge an unsupported assertion",
-        "质疑缺乏依据的断言"
-      ],
-      [
-        "consensus",
-        "n.",
-        "共识；一致意见",
-        "reach a broad consensus",
-        "达成广泛共识"
-      ],
-      [
-        "misconception",
-        "n.",
-        "错误观念；误解",
-        "a common misconception",
-        "一种常见的错误观念"
-      ],
-      [
-        "dilemma",
-        "n.",
-        "两难困境",
-        "face an ethical dilemma",
-        "面临伦理上的两难困境"
-      ]
+   "name": "保持与提升",
+   "words": [
+    [
+     "preserve",
+     "v.",
+     "保持；保护；保存",
+     "preserve human creativity",
+     "保持人类创造力",
+     "",
+     "prɪˈzɜːrv"
+    ],
+    [
+     "enhance",
+     "v.",
+     "增强；提高",
+     "enhance creativity",
+     "增强创造力",
+     "",
+     "ɪnˈhæns"
+    ],
+    [
+     "sustain",
+     "v.",
+     "维持；支撑",
+     "sustain economic growth",
+     "维持经济增长",
+     "",
+     "səˈsteɪn"
+    ],
+    [
+     "foster",
+     "v.",
+     "促进；培养",
+     "foster innovation",
+     "促进创新",
+     "",
+     "ˈfɑːstər"
+    ],
+    [
+     "reinforce",
+     "v.",
+     "加强；巩固",
+     "reinforce existing beliefs",
+     "强化既有观念",
+     "",
+     "ˌriːɪnˈfɔːrs"
     ]
+   ]
   },
   {
-    "name": "逻辑判断",
-    "words": [
-      [
-        "inevitable",
-        "adj.",
-        "不可避免的",
-        "an inevitable consequence",
-        "不可避免的后果"
-      ],
-      [
-        "plausible",
-        "adj.",
-        "看似合理的；貌似可信的",
-        "a plausible explanation",
-        "一种看似合理的解释"
-      ],
-      [
-        "arbitrary",
-        "adj.",
-        "随意的；武断的",
-        "an arbitrary decision",
-        "一个武断的决定"
-      ],
-      [
-        "substantial",
-        "adj.",
-        "大量的；实质性的；相当大的",
-        "a substantial improvement",
-        "显著的改善"
-      ]
+   "name": "工作与取舍",
+   "words": [
+    [
+     "automation",
+     "n.",
+     "自动化",
+     "automation threatens jobs",
+     "自动化威胁就业岗位",
+     "",
+     "ˌɔːtəˈmeɪʃən"
+    ],
+    [
+     "wage",
+     "n.",
+     "工资；报酬",
+     "put jobs and wages at risk",
+     "使工作岗位与工资面临风险",
+     "",
+     "weɪdʒ"
+    ],
+    [
+     "prioritize",
+     "v.",
+     "优先考虑",
+     "prioritize personal well-being",
+     "优先考虑个人福祉",
+     "",
+     "praɪˈɔːrətaɪz"
+    ],
+    [
+     "tedious",
+     "adj.",
+     "冗长乏味的",
+     "a tedious task",
+     "一项乏味的任务",
+     "",
+     "ˈtiːdiəs"
+    ],
+    [
+     "laborious",
+     "adj.",
+     "费力的；艰苦的",
+     "a laborious process",
+     "一个费力的过程",
+     "",
+     "ləˈbɔːriəs"
     ]
+   ]
   }
-],
-[
+ ],
+ [
   {
-    "name": "阻碍与不利行为",
-    "words": [
-      [
-        "hamper",
-        "v.",
-        "阻碍；妨碍",
-        "hamper economic growth",
-        "阻碍经济增长"
-      ],
-      [
-        "neglect",
-        "v./n.",
-        "忽视；疏忽",
-        "neglect the needs of others",
-        "忽视他人的需求"
-      ],
-      [
-        "impose",
-        "v.",
-        "强加；施加；征收",
-        "impose restrictions on travel",
-        "对出行施加限制"
-      ]
+   "name": "积极与认可",
+   "words": [
+    [
+     "endorse",
+     "v.",
+     "认可；公开支持",
+     "endorse the proposal",
+     "认可这一提议",
+     "",
+     "ɪnˈdɔːrs"
+    ],
+    [
+     "optimistic",
+     "adj.",
+     "乐观的",
+     "be optimistic about the future",
+     "对未来持乐观态度",
+     "",
+     "ˌɑːptɪˈmɪstɪk"
+    ],
+    [
+     "appreciate",
+     "v.",
+     "欣赏；感激；理解",
+     "appreciate the benefits",
+     "认识到其益处",
+     "",
+     "əˈpriːʃieɪt"
+    ],
+    [
+     "promising",
+     "adj.",
+     "有希望的；前景良好的",
+     "a promising approach",
+     "一种有前景的方法",
+     "",
+     "ˈprɑːmɪsɪŋ"
     ]
+   ]
   },
   {
-    "name": "促进与缓解",
-    "words": [
-      [
-        "facilitate",
-        "v.",
-        "促进；使便利",
-        "facilitate communication",
-        "促进沟通"
-      ],
-      [
-        "alleviate",
-        "v.",
-        "缓解；减轻",
-        "alleviate financial pressure",
-        "缓解经济压力"
-      ]
+   "name": "否定与质疑",
+   "words": [
+    [
+     "dismiss",
+     "v.",
+     "不予理会；驳回；解雇",
+     "dismiss the claim",
+     "驳回这一说法",
+     "",
+     "dɪsˈmɪs"
+    ],
+    [
+     "skeptical",
+     "adj.",
+     "持怀疑态度的",
+     "be skeptical of the claim",
+     "对这一说法持怀疑态度",
+     "",
+     "ˈskeptɪkəl"
+    ],
+    [
+     "challenge",
+     "v./n.",
+     "质疑；挑战",
+     "challenge conventional assumptions",
+     "质疑传统假设",
+     "",
+     "ˈtʃælɪndʒ"
+    ],
+    [
+     "undermine",
+     "v.",
+     "削弱；损害",
+     "undermine public confidence",
+     "削弱公众信心",
+     "",
+     "ˌʌndərˈmaɪn"
     ]
+   ]
   },
   {
-    "name": "因果与构成",
-    "words": [
-      [
-        "attribute",
-        "v.",
-        "把……归因于……",
-        "attribute the decline to rising costs",
-        "将下降归因于成本上涨"
-      ],
-      [
-        "constitute",
-        "v.",
-        "构成；组成",
-        "constitute a serious threat",
-        "构成严重威胁"
-      ],
-      [
-        "entail",
-        "v.",
-        "涉及；必然导致；使成为必要",
-        "entail considerable risks",
-        "必然涉及相当大的风险"
-      ],
-      [
-        "implication",
-        "n.",
-        "暗示；潜在影响；可能的后果",
-        "the long-term implications of the policy",
-        "该政策的长期潜在影响"
-      ]
+   "name": "因果与影响",
+   "words": [
+    [
+     "trigger",
+     "v./n.",
+     "引发；诱因",
+     "trigger a change",
+     "引发变化",
+     "",
+     "ˈtrɪɡər"
+    ],
+    [
+     "mitigate",
+     "v.",
+     "缓解；减轻",
+     "mitigate the negative effects",
+     "缓解负面影响",
+     "",
+     "ˈmɪtɪɡeɪt"
+    ],
+    [
+     "exacerbate",
+     "v.",
+     "使恶化；加剧",
+     "exacerbate the problem",
+     "加剧问题",
+     "",
+     "ɪɡˈzæsərbeɪt"
+    ],
+    [
+     "contribute",
+     "v.",
+     "促成；贡献",
+     "contribute to the decline",
+     "导致衰退（因素之一）",
+     "",
+     "kənˈtrɪbjuːt"
     ]
+   ]
   },
   {
-    "name": "努力与认可",
-    "words": [
-      [
-        "acknowledge",
-        "v.",
-        "承认；认可；确认",
-        "acknowledge the limitations",
-        "承认局限性"
-      ],
-      [
-        "strive",
-        "v.",
-        "努力；力求",
-        "strive to improve efficiency",
-        "努力提高效率"
-      ],
-      [
-        "commend",
-        "v.",
-        "称赞；表扬",
-        "commend their efforts",
-        "称赞他们的努力"
-      ],
-      [
-        "endeavor",
-        "v./n.",
-        "努力；尝试",
-        "endeavor to meet the deadline",
-        "努力赶上截止日期"
-      ]
+   "name": "方案与可行性",
+   "words": [
+    [
+     "feasible",
+     "adj.",
+     "可行的",
+     "a feasible solution",
+     "一个可行的解决方案",
+     "",
+     "ˈfiːzəbəl"
+    ],
+    [
+     "tentative",
+     "adj.",
+     "暂定的；不确定的",
+     "a tentative plan",
+     "一项暂定计划",
+     "",
+     "ˈtentətɪv"
+    ],
+    [
+     "preliminary",
+     "adj.",
+     "初步的",
+     "preliminary findings",
+     "初步研究结果",
+     "",
+     "prɪˈlɪməneri"
+    ],
+    [
+     "actionable",
+     "adj.",
+     "可付诸行动的",
+     "actionable advice",
+     "可落实的建议",
+     "",
+     "ˈækʃənəbəl"
     ]
+   ]
   }
-]
+ ],
+ [
+  {
+   "name": "判断与认知",
+   "words": [
+    [
+     "discern",
+     "v.",
+     "辨别；识别",
+     "discern subtle differences",
+     "辨别细微差异",
+     "",
+     "dɪˈsɜːrn"
+    ],
+    [
+     "assumption",
+     "n.",
+     "假设；想当然的看法",
+     "question an assumption",
+     "质疑一个假设",
+     "",
+     "əˈsʌmpʃən"
+    ],
+    [
+     "belie",
+     "v.",
+     "掩盖；与表象不符",
+     "his calm voice belied his anxiety",
+     "他平静的声音掩盖了内心焦虑",
+     "",
+     "bɪˈlaɪ"
+    ],
+    [
+     "take for granted",
+     "phr.",
+     "视为理所当然",
+     "take convenience for granted",
+     "把便利视为理所当然",
+     "",
+     "teɪk fər ˈɡræntɪd"
+    ]
+   ]
+  },
+  {
+   "name": "研究与验证",
+   "words": [
+    [
+     "corroborate",
+     "v.",
+     "证实；印证",
+     "corroborate the findings",
+     "印证研究结果",
+     "",
+     "kəˈrɑːbəreɪt"
+    ],
+    [
+     "establish",
+     "v.",
+     "确立；证实；建立",
+     "establish a causal link",
+     "证实因果联系",
+     "",
+     "ɪˈstæblɪʃ"
+    ],
+    [
+     "isolate",
+     "v.",
+     "隔离；单独分析",
+     "isolate the effects of age",
+     "单独分析年龄的影响",
+     "",
+     "ˈaɪsəleɪt"
+    ],
+    [
+     "generalize",
+     "v.",
+     "推广；概括；泛化",
+     "generalize the results",
+     "将结果推广",
+     "",
+     "ˈdʒenərəlaɪz"
+    ]
+   ]
+  },
+  {
+   "name": "证据与可靠性",
+   "words": [
+    [
+     "validity",
+     "n.",
+     "有效性；合理性",
+     "question the validity of a study",
+     "质疑研究的有效性",
+     "",
+     "vəˈlɪdəti"
+    ],
+    [
+     "unsubstantiated",
+     "adj.",
+     "未经证实的；缺乏依据的",
+     "an unsubstantiated claim",
+     "一个缺乏依据的说法",
+     "",
+     "ˌʌnsəbˈstænʃieɪtɪd"
+    ],
+    [
+     "credible",
+     "adj.",
+     "可信的",
+     "credible evidence",
+     "可信的证据",
+     "",
+     "ˈkredəbəl"
+    ],
+    [
+     "warrant",
+     "v./n.",
+     "使有正当理由；依据",
+     "warrant further investigation",
+     "值得进一步调查",
+     "",
+     "ˈwɔːrənt"
+    ]
+   ]
+  },
+  {
+   "name": "权衡与代价",
+   "words": [
+    [
+     "outweigh",
+     "v.",
+     "比……更重要；超过",
+     "the benefits outweigh the costs",
+     "收益超过成本",
+     "",
+     "ˌaʊtˈweɪ"
+    ],
+    [
+     "at the expense of",
+     "phr.",
+     "以牺牲……为代价",
+     "growth at the expense of health",
+     "以健康为代价的增长",
+     "",
+     "ət ði ɪkˈspens əv"
+    ],
+    [
+     "trade-off",
+     "n.",
+     "权衡；取舍",
+     "a trade-off between cost and quality",
+     "成本与质量之间的权衡",
+     "",
+     "ˈtreɪd ɔːf"
+    ],
+    [
+     "compromise",
+     "v./n.",
+     "妥协；损害；折中",
+     "compromise the quality",
+     "损害质量",
+     "",
+     "ˈkɑːmprəmaɪz"
+    ]
+   ]
+  }
+ ],
+ [
+  {
+   "name": "消极与犹疑",
+   "words": [
+    [
+     "indifferent",
+     "adj.",
+     "漠不关心的；不在乎的",
+     "be indifferent to the outcome",
+     "对结果漠不关心",
+     "",
+     "ɪnˈdɪfərənt"
+    ],
+    [
+     "ambivalent",
+     "adj.",
+     "矛盾的；态度不明确的",
+     "feel ambivalent about the proposal",
+     "对该提议持矛盾态度",
+     "",
+     "æmˈbɪvələnt"
+    ],
+    [
+     "pessimistic",
+     "adj.",
+     "悲观的",
+     "be pessimistic about the prospects",
+     "对前景感到悲观",
+     "",
+     "ˌpesɪˈmɪstɪk"
+    ],
+    [
+     "reluctant",
+     "adj.",
+     "不情愿的；勉强的",
+     "be reluctant to accept the change",
+     "不情愿接受改变",
+     "",
+     "rɪˈlʌktənt"
+    ]
+   ]
+  },
+  {
+   "name": "评价与立场",
+   "words": [
+    [
+     "controversial",
+     "adj.",
+     "有争议的",
+     "a controversial policy",
+     "一项有争议的政策",
+     "",
+     "ˌkɑːntrəˈvɜːrʃəl"
+    ],
+    [
+     "biased",
+     "adj.",
+     "有偏见的；偏向一方的",
+     "a biased assessment",
+     "有偏见的评估",
+     "",
+     "ˈbaɪəst"
+    ],
+    [
+     "rational",
+     "adj.",
+     "理性的；合乎理性的",
+     "make a rational decision",
+     "作出理性决定",
+     "",
+     "ˈræʃənəl"
+    ],
+    [
+     "justified",
+     "adj.",
+     "合理的；正当的；有充分理由的",
+     "the concern is justified",
+     "这一担忧是有道理的",
+     "",
+     "ˈdʒʌstɪfaɪd"
+    ]
+   ]
+  },
+  {
+   "name": "观点与困境",
+   "words": [
+    [
+     "assertion",
+     "n.",
+     "断言；明确的主张",
+     "challenge an unsupported assertion",
+     "质疑缺乏依据的断言",
+     "",
+     "əˈsɜːrʃən"
+    ],
+    [
+     "consensus",
+     "n.",
+     "共识；一致意见",
+     "reach a broad consensus",
+     "达成广泛共识",
+     "",
+     "kənˈsensəs"
+    ],
+    [
+     "misconception",
+     "n.",
+     "错误观念；误解",
+     "a common misconception",
+     "一种常见的错误观念",
+     "",
+     "ˌmɪskənˈsepʃən"
+    ],
+    [
+     "dilemma",
+     "n.",
+     "两难困境",
+     "face an ethical dilemma",
+     "面临伦理上的两难困境",
+     "",
+     "dɪˈlemə"
+    ]
+   ]
+  },
+  {
+   "name": "逻辑判断",
+   "words": [
+    [
+     "inevitable",
+     "adj.",
+     "不可避免的",
+     "an inevitable consequence",
+     "不可避免的后果",
+     "",
+     "ɪnˈevɪtəbəl"
+    ],
+    [
+     "plausible",
+     "adj.",
+     "看似合理的；貌似可信的",
+     "a plausible explanation",
+     "一种看似合理的解释",
+     "",
+     "ˈplɔːzəbəl"
+    ],
+    [
+     "arbitrary",
+     "adj.",
+     "随意的；武断的",
+     "an arbitrary decision",
+     "一个武断的决定",
+     "",
+     "ˈɑːrbətreri"
+    ],
+    [
+     "substantial",
+     "adj.",
+     "大量的；实质性的；相当大的",
+     "a substantial improvement",
+     "显著的改善",
+     "",
+     "səbˈstænʃəl"
+    ]
+   ]
+  }
+ ],
+ [
+  {
+   "name": "阻碍与不利行为",
+   "words": [
+    [
+     "hamper",
+     "v.",
+     "阻碍；妨碍",
+     "hamper economic growth",
+     "阻碍经济增长",
+     "",
+     "ˈhæmpər"
+    ],
+    [
+     "neglect",
+     "v./n.",
+     "忽视；疏忽",
+     "neglect the needs of others",
+     "忽视他人的需求",
+     "",
+     "nɪˈɡlekt"
+    ],
+    [
+     "impose",
+     "v.",
+     "强加；施加；征收",
+     "impose restrictions on travel",
+     "对出行施加限制",
+     "",
+     "ɪmˈpoʊz"
+    ]
+   ]
+  },
+  {
+   "name": "促进与缓解",
+   "words": [
+    [
+     "facilitate",
+     "v.",
+     "促进；使便利",
+     "facilitate communication",
+     "促进沟通",
+     "",
+     "fəˈsɪləteɪt"
+    ],
+    [
+     "alleviate",
+     "v.",
+     "缓解；减轻",
+     "alleviate financial pressure",
+     "缓解经济压力",
+     "",
+     "əˈliːvieɪt"
+    ]
+   ]
+  },
+  {
+   "name": "因果与构成",
+   "words": [
+    [
+     "attribute",
+     "v.",
+     "把……归因于……",
+     "attribute the decline to rising costs",
+     "将下降归因于成本上涨",
+     "",
+     "əˈtrɪbjuːt"
+    ],
+    [
+     "constitute",
+     "v.",
+     "构成；组成",
+     "constitute a serious threat",
+     "构成严重威胁",
+     "",
+     "ˈkɑːnstətuːt"
+    ],
+    [
+     "entail",
+     "v.",
+     "涉及；必然导致；使成为必要",
+     "entail considerable risks",
+     "必然涉及相当大的风险",
+     "",
+     "ɪnˈteɪl"
+    ],
+    [
+     "implication",
+     "n.",
+     "暗示；潜在影响；可能的后果",
+     "the long-term implications of the policy",
+     "该政策的长期潜在影响",
+     "",
+     "ˌɪmplɪˈkeɪʃən"
+    ]
+   ]
+  },
+  {
+   "name": "努力与认可",
+   "words": [
+    [
+     "acknowledge",
+     "v.",
+     "承认；认可；确认",
+     "acknowledge the limitations",
+     "承认局限性",
+     "",
+     "əkˈnɑːlɪdʒ"
+    ],
+    [
+     "strive",
+     "v.",
+     "努力；力求",
+     "strive to improve efficiency",
+     "努力提高效率",
+     "",
+     "straɪv"
+    ],
+    [
+     "commend",
+     "v.",
+     "称赞；表扬",
+     "commend their efforts",
+     "称赞他们的努力",
+     "",
+     "kəˈmend"
+    ],
+    [
+     "endeavor",
+     "v./n.",
+     "努力；尝试",
+     "endeavor to meet the deadline",
+     "努力赶上截止日期",
+     "",
+     "ɪnˈdevər"
+    ]
+   ]
+  }
+ ],
+ [
+  {
+   "name": "怯懦与羞辱",
+   "words": [
+    [
+     "cowardly",
+     "adj.",
+     "胆小的；懦弱的",
+     "a cowardly act",
+     "懦弱的行为",
+     "coward 指人；cowardice 指怯懦这一品质",
+     "ˈkaʊərdli"
+    ],
+    [
+     "coward",
+     "n.",
+     "胆小鬼；懦夫",
+     "call someone a coward",
+     "称某人为懦夫",
+     "",
+     "ˈkaʊərd"
+    ],
+    [
+     "cowardice",
+     "n.",
+     "怯懦；胆小",
+     "an act of cowardice",
+     "懦弱的行为",
+     "",
+     "ˈkaʊərdɪs"
+    ],
+    [
+     "humiliation",
+     "n.",
+     "羞辱；耻辱",
+     "suffer public humiliation",
+     "遭受公开羞辱",
+     "humidity 是湿度",
+     "hjuːˌmɪliˈeɪʃən"
+    ],
+    [
+     "humiliate",
+     "v.",
+     "羞辱；使蒙羞",
+     "humiliate a colleague",
+     "羞辱同事",
+     "",
+     "hjuːˈmɪlieɪt"
+    ]
+   ]
+  },
+  {
+   "name": "敌意与好客",
+   "words": [
+    [
+     "hostility",
+     "n.",
+     "敌意；敌对",
+     "show hostility toward outsiders",
+     "对外来者表现出敌意",
+     "hospitality 是好客，注意拼写",
+     "hɑːˈstɪləti"
+    ],
+    [
+     "hostile",
+     "adj.",
+     "敌对的；怀有敌意的",
+     "a hostile environment",
+     "充满敌意的环境",
+     "",
+     "ˈhɑːstəl"
+    ],
+    [
+     "hospitality",
+     "n.",
+     "好客；殷勤款待；接待服务",
+     "thank them for their hospitality",
+     "感谢他们的热情款待",
+     "",
+     "ˌhɑːspɪˈtæləti"
+    ]
+   ]
+  },
+  {
+   "name": "本能与亲密",
+   "words": [
+    [
+     "instinct",
+     "n.",
+     "本能；直觉",
+     "trust your instinct",
+     "相信自己的直觉",
+     "",
+     "ˈɪnstɪŋkt"
+    ],
+    [
+     "instinctive",
+     "adj.",
+     "本能的；直觉的",
+     "an instinctive reaction",
+     "本能反应",
+     "indicative 是表明……的",
+     "ɪnˈstɪŋktɪv"
+    ],
+    [
+     "intimate",
+     "adj.",
+     "亲密的；私人的",
+     "an intimate relationship",
+     "亲密关系",
+     "initiate 是发起",
+     "ˈɪntɪmət"
+    ]
+   ]
+  },
+  {
+   "name": "民族与伦理",
+   "words": [
+    [
+     "ethnic",
+     "adj.",
+     "民族的；族群的",
+     "ethnic minorities",
+     "少数民族",
+     "",
+     "ˈeθnɪk"
+    ],
+    [
+     "ethic",
+     "n.",
+     "道德准则；行为规范",
+     "a strong work ethic",
+     "强烈的职业道德",
+     "",
+     "ˈeθɪk"
+    ],
+    [
+     "ethics",
+     "n.",
+     "伦理；道德原则；伦理学",
+     "research ethics",
+     "研究伦理",
+     "ethnic 与民族有关；ethic/ethics 与道德有关",
+     "ˈeθɪks"
+    ]
+   ]
+  }
+ ],
+ [
+  {
+   "name": "表明与迹象",
+   "words": [
+    [
+     "indicative",
+     "adj.",
+     "表明……的；显示……的",
+     "be indicative of a broader trend",
+     "表明一种更广泛的趋势",
+     "",
+     "ɪnˈdɪkətɪv"
+    ],
+    [
+     "indicate",
+     "v.",
+     "表明；指示；标示",
+     "the results indicate a decline",
+     "结果表明出现下降",
+     "",
+     "ˈɪndɪkeɪt"
+    ],
+    [
+     "indicator",
+     "n.",
+     "指标；标志；迹象",
+     "a reliable indicator of progress",
+     "衡量进展的可靠指标",
+     "",
+     "ˈɪndɪkeɪtər"
+    ],
+    [
+     "indication",
+     "n.",
+     "迹象；指示；表示",
+     "an indication of future demand",
+     "未来需求的迹象",
+     "",
+     "ˌɪndɪˈkeɪʃən"
+    ]
+   ]
+  },
+  {
+   "name": "审问与指控",
+   "words": [
+    [
+     "interrogate",
+     "v.",
+     "审问；讯问",
+     "interrogate a suspect",
+     "讯问嫌疑人",
+     "integrate 是整合",
+     "ɪnˈterəɡeɪt"
+    ],
+    [
+     "indict",
+     "v.",
+     "正式控告；起诉",
+     "indict someone on fraud charges",
+     "以欺诈罪名起诉某人",
+     "indict 中的 c 不发音",
+     "ɪnˈdaɪt"
+    ]
+   ]
+  },
+  {
+   "name": "言语与解释",
+   "words": [
+    [
+     "phrase",
+     "n./v.",
+     "短语；措辞；用语言表达",
+     "phrase the question carefully",
+     "谨慎措辞提出问题",
+     "phase 阶段；praise 赞扬",
+     "freɪz"
+    ],
+    [
+     "praise",
+     "n./v.",
+     "赞美；表扬",
+     "praise someone for their efforts",
+     "因某人的努力表扬他",
+     "",
+     "preɪz"
+    ],
+    [
+     "dictate",
+     "v.",
+     "命令；规定；口述",
+     "dictate the terms of an agreement",
+     "规定协议条款",
+     "",
+     "ˈdɪkteɪt"
+    ],
+    [
+     "dictation",
+     "n.",
+     "口述；听写",
+     "take dictation",
+     "做听写记录",
+     "",
+     "dɪkˈteɪʃən"
+    ],
+    [
+     "interpretation",
+     "n.",
+     "解释；理解；口译",
+     "an interpretation of the data",
+     "对数据的解读",
+     "",
+     "ɪnˌtɜːrprɪˈteɪʃən"
+    ],
+    [
+     "interpret",
+     "v.",
+     "解释；理解；口译",
+     "interpret the results correctly",
+     "正确解释结果",
+     "",
+     "ɪnˈtɜːrprɪt"
+    ]
+   ]
+  },
+  {
+   "name": "试验与经历",
+   "words": [
+    [
+     "trial",
+     "n.",
+     "试验；审判；试用",
+     "a clinical trial",
+     "临床试验",
+     "trail 跟踪、小径",
+     "ˈtraɪəl"
+    ],
+    [
+     "experiment",
+     "n./v.",
+     "实验；进行实验",
+     "conduct a controlled experiment",
+     "进行对照实验",
+     "",
+     "ɪkˈsperɪmənt"
+    ],
+    [
+     "experience",
+     "n./v.",
+     "经历；经验；体验",
+     "gain practical experience",
+     "获得实践经验",
+     "experiment 是实验",
+     "ɪkˈspɪriəns"
+    ],
+    [
+     "phase",
+     "n.",
+     "阶段；时期",
+     "the initial phase of the project",
+     "项目的初始阶段",
+     "",
+     "feɪz"
+    ]
+   ]
+  }
+ ],
+ [
+  {
+   "name": "设施与能力",
+   "words": [
+    [
+     "facility",
+     "n.",
+     "设施；场所；熟练能力",
+     "public recreational facilities",
+     "公共娱乐设施",
+     "",
+     "fəˈsɪləti"
+    ],
+    [
+     "utility",
+     "n.",
+     "公用事业；实用性；效用",
+     "public utility services",
+     "公共事业服务",
+     "",
+     "juːˈtɪləti"
+    ],
+    [
+     "capability",
+     "n.",
+     "能力；才能；性能",
+     "develop technological capabilities",
+     "发展技术能力",
+     "",
+     "ˌkeɪpəˈbɪləti"
+    ],
+    [
+     "capacity",
+     "n.",
+     "能力；容量；容纳量",
+     "the capacity to adapt",
+     "适应的能力",
+     "",
+     "kəˈpæsəti"
+    ],
+    [
+     "faculty",
+     "n.",
+     "能力；机能；全体教师；院系",
+     "the faculty of reason",
+     "理性思考能力",
+     "facility 设施；faculty 机能或教师群体；facilitate 促进",
+     "ˈfækəlti"
+    ]
+   ]
+  },
+  {
+   "name": "开始与发起",
+   "words": [
+    [
+     "initiative",
+     "n.",
+     "主动性；倡议；新举措",
+     "take the initiative",
+     "采取主动",
+     "",
+     "ɪˈnɪʃətɪv"
+    ],
+    [
+     "initiate",
+     "v.",
+     "发起；开始实施",
+     "initiate a discussion",
+     "发起讨论",
+     "",
+     "ɪˈnɪʃieɪt"
+    ],
+    [
+     "initiation",
+     "n.",
+     "开始；发起；入会仪式",
+     "the initiation of a new program",
+     "新项目的启动",
+     "",
+     "ɪˌnɪʃiˈeɪʃən"
+    ],
+    [
+     "initially",
+     "adv.",
+     "起初；最初",
+     "initially opposed the plan",
+     "起初反对该计划",
+     "",
+     "ɪˈnɪʃəli"
+    ],
+    [
+     "initial",
+     "adj./n.",
+     "最初的；首字母",
+     "the initial findings",
+     "初步发现",
+     "",
+     "ɪˈnɪʃəl"
+    ]
+   ]
+  },
+  {
+   "name": "获取与整合",
+   "words": [
+    [
+     "acquisition",
+     "n.",
+     "获得；习得；收购",
+     "language acquisition",
+     "语言习得",
+     "",
+     "ˌækwɪˈzɪʃən"
+    ],
+    [
+     "acquire",
+     "v.",
+     "获得；习得；收购",
+     "acquire new skills",
+     "获得新技能",
+     "",
+     "əˈkwaɪər"
+    ],
+    [
+     "acquisitive",
+     "adj.",
+     "贪求财富的；渴望占有的",
+     "an acquisitive society",
+     "追求物质占有的社会",
+     "",
+     "əˈkwɪzətɪv"
+    ],
+    [
+     "integrate",
+     "v.",
+     "整合；使成为一体；融入",
+     "integrate theory with practice",
+     "将理论与实践结合",
+     "",
+     "ˈɪntɪɡreɪt"
+    ]
+   ]
+  },
+  {
+   "name": "奉献与投入",
+   "words": [
+    [
+     "dedicate",
+     "v.",
+     "致力于；献身于；把……用于",
+     "dedicate time to learning",
+     "投入时间学习",
+     "",
+     "ˈdedɪkeɪt"
+    ],
+    [
+     "dedication",
+     "n.",
+     "奉献；投入；敬业",
+     "show dedication to research",
+     "表现出对研究的投入",
+     "",
+     "ˌdedɪˈkeɪʃən"
+    ]
+   ]
+  }
+ ],
+ [
+  {
+   "name": "身份与识别",
+   "words": [
+    [
+     "identify",
+     "v.",
+     "识别；确认；找出",
+     "identify the underlying cause",
+     "找出根本原因",
+     "",
+     "aɪˈdentɪfaɪ"
+    ],
+    [
+     "identity",
+     "n.",
+     "身份；认同；特征",
+     "verify someone's identity",
+     "核实某人的身份",
+     "identify 是动词，identity 是名词",
+     "aɪˈdentəti"
+    ]
+   ]
+  },
+  {
+   "name": "商业与咨询",
+   "words": [
+    [
+     "commercial",
+     "adj./n.",
+     "商业的；营利性的；商业广告",
+     "commercial interests",
+     "商业利益",
+     "",
+     "kəˈmɜːrʃəl"
+    ],
+    [
+     "commerce",
+     "n.",
+     "商业；贸易",
+     "international commerce",
+     "国际贸易",
+     "",
+     "ˈkɑːmɜːrs"
+    ],
+    [
+     "consultant",
+     "n.",
+     "顾问；咨询专家",
+     "hire a management consultant",
+     "聘请管理顾问",
+     "",
+     "kənˈsʌltənt"
+    ],
+    [
+     "consult",
+     "v.",
+     "请教；咨询；查阅；商议",
+     "consult an expert",
+     "向专家咨询",
+     "",
+     "kənˈsʌlt"
+    ]
+   ]
+  },
+  {
+   "name": "因果与让步",
+   "words": [
+    [
+     "therefore",
+     "adv.",
+     "因此；所以",
+     "It was late; therefore, we left.",
+     "时间晚了，因此我们离开了。",
+     "连接性副词，连接独立分句时不能只用逗号",
+     "ˈðerfɔːr"
+    ],
+    [
+     "so",
+     "conj./adv.",
+     "所以；因此；如此",
+     "It was late, so we left.",
+     "时间晚了，所以我们离开了。",
+     "可作连词连接两个分句",
+     "soʊ"
+    ],
+    [
+     "thus",
+     "adv.",
+     "因此；从而；如此",
+     "Costs fell, thus improving profits.",
+     "成本下降，从而提高利润。",
+     "",
+     "ðʌs"
+    ],
+    [
+     "despite",
+     "prep.",
+     "尽管；不顾",
+     "despite the difficulties",
+     "尽管困难重重",
+     "后接名词、代词或动名词，不写 despite of",
+     "dɪˈspaɪt"
+    ],
+    [
+     "in spite of",
+     "phr.",
+     "尽管；不顾",
+     "in spite of the rain",
+     "尽管下雨",
+     "",
+     "ɪn ˈspaɪt əv"
+    ]
+   ]
+  },
+  {
+   "name": "相关性",
+   "words": [
+    [
+     "relevant",
+     "adj.",
+     "有关的；相关的；切题的",
+     "relevant to the discussion",
+     "与讨论有关",
+     "",
+     "ˈreləvənt"
+    ],
+    [
+     "irrelevant",
+     "adj.",
+     "无关的；不切题的",
+     "irrelevant information",
+     "无关信息",
+     "",
+     "ɪˈreləvənt"
+    ]
+   ]
+  }
+ ],
+ [
+  {
+   "name": "到期与湿气辨析",
+   "words": [
+    [
+     "due",
+     "adj.",
+     "到期的；预定的；应得的",
+     "the payment is due tomorrow",
+     "款项明天到期",
+     "due to = 由于；due 与 dew 在许多口音中同音",
+     "duː"
+    ],
+    [
+     "overdue",
+     "adj.",
+     "逾期的；过期未付的",
+     "an overdue payment",
+     "逾期未付的款项",
+     "",
+     "ˌoʊvərˈduː"
+    ],
+    [
+     "dew",
+     "n.",
+     "露水",
+     "morning dew",
+     "晨露",
+     "",
+     "duː"
+    ],
+    [
+     "humidity",
+     "n.",
+     "湿度；湿气",
+     "high humidity",
+     "高湿度",
+     "humiliation 是羞辱",
+     "hjuːˈmɪdəti"
+    ]
+   ]
+  },
+  {
+   "name": "追踪与渐弱",
+   "words": [
+    [
+     "trail",
+     "n./v.",
+     "小径；踪迹；跟踪；落后",
+     "trail behind the leader",
+     "落后于领先者",
+     "",
+     "treɪl"
+    ],
+    [
+     "trail away",
+     "phr.",
+     "声音逐渐减弱；渐渐消失",
+     "her voice trailed away",
+     "她的声音渐渐弱了下去",
+     "",
+     "treɪl əˈweɪ"
+    ],
+    [
+     "trail off",
+     "phr.",
+     "声音或话语渐弱；渐渐停止",
+     "his voice trailed off",
+     "他的声音渐渐低了下去",
+     "",
+     "treɪl ɔːf"
+    ]
+   ]
+  },
+  {
+   "name": "萧条与抑制",
+   "words": [
+    [
+     "depression",
+     "n.",
+     "抑郁；萧条；低洼处",
+     "an economic depression",
+     "经济萧条",
+     "",
+     "dɪˈpreʃən"
+    ],
+    [
+     "the Great Depression",
+     "phr.",
+     "20世纪30年代经济大萧条",
+     "during the Great Depression",
+     "在大萧条期间",
+     "",
+     "ðə ɡreɪt dɪˈpreʃən"
+    ],
+    [
+     "inhibition",
+     "n.",
+     "抑制；约束；拘谨",
+     "overcome social inhibitions",
+     "克服社交拘谨",
+     "",
+     "ˌɪnhɪˈbɪʃən"
+    ],
+    [
+     "inhibit",
+     "v.",
+     "抑制；阻碍；使拘束",
+     "inhibit economic growth",
+     "抑制经济增长",
+     "",
+     "ɪnˈhɪbɪt"
+    ]
+   ]
+  },
+  {
+   "name": "收费与职责",
+   "words": [
+    [
+     "charge",
+     "n./v.",
+     "收费；费用；指控；负责；充电",
+     "a service charge",
+     "服务费",
+     "charge sb for sth 收费；charge sb with sth 指控犯罪",
+     "tʃɑːrdʒ"
+    ],
+    [
+     "charge for",
+     "phr.",
+     "为……收费",
+     "charge customers for delivery",
+     "向顾客收取送货费",
+     "",
+     "tʃɑːrdʒ fər"
+    ],
+    [
+     "charge with",
+     "phr.",
+     "指控……犯……罪；委以职责",
+     "charge someone with theft",
+     "指控某人犯盗窃罪",
+     "",
+     "tʃɑːrdʒ wɪð"
+    ],
+    [
+     "free of charge",
+     "phr.",
+     "免费的；不收费地",
+     "provide the service free of charge",
+     "免费提供服务",
+     "",
+     "friː əv tʃɑːrdʒ"
+    ],
+    [
+     "in charge of",
+     "phr.",
+     "负责；主管；掌管",
+     "be in charge of the project",
+     "负责该项目",
+     "",
+     "ɪn tʃɑːrdʒ əv"
+    ],
+    [
+     "in the charge of",
+     "phr.",
+     "由……负责；由……照管",
+     "in the charge of a teacher",
+     "由教师照管",
+     "",
+     "ɪn ðə tʃɑːrdʒ əv"
+    ]
+   ]
+  }
+ ]
 ];
-const TITLES=['听力核心词汇','听力选项高频','听力与选项辨析','态度与逻辑判断','听力高频动词'];
-const STEP_LIMITS=[72,64,64,72,64], KEY='cet6-word-solitaire-v1';
+const TITLES=['听力核心词汇','听力选项高频','听力与选项辨析','态度与逻辑判断','听力高频动词','词形辨析 · 态度与伦理','词形辨析 · 表达与试验','词形辨析 · 能力与行动','词形辨析 · 商业与逻辑','易混词与固定搭配'];
+const STEP_LIMITS=[72,64,64,72,64,72,72,72,64,76], KEY='cet6-word-solitaire-v1';
 const ICONS={crown:'<svg viewBox="0 0 32 28" aria-hidden="true"><path d="M3 7l7 5 6-10 6 10 7-5-3 15H6z" stroke-linejoin="round"/><path d="M6 26h20" stroke-linecap="round" stroke-width="3"/></svg>',hint:'<svg viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M8 15a7 7 0 1 1 8 0l-1 3H9z"/><path d="M12 2V0"/></svg>',undo:'<svg viewBox="0 0 24 24"><path d="M8 4 3 9l5 5M3 9h10a7 7 0 0 1 0 14" transform="translate(0 -1)"/></svg>',reset:'<svg viewBox="0 0 24 24"><path d="M20 7a9 9 0 1 0 1 8M20 2v6h-6"/></svg>',review:'<svg viewBox="0 0 24 24"><path d="M4 4h13a3 3 0 0 1 3 3v14H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm0 14h16M8 8h8m-8 4h6"/></svg>',temp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M12 8v8m-4-4h8"/></svg>'};
 const $=id=>document.getElementById(id);const clone=x=>JSON.parse(JSON.stringify(x));const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const bank=GROUPS.map((groups,l)=>{const out={};groups.forEach((g,k)=>{out['c'+k]={id:'c'+k,kind:'crown',group:k,text:g.name};g.words.forEach((w,j)=>{const id='w'+k+'_'+j;out[id]={id,kind:'word',group:k,text:w[0],pos:w[1],meaning:w[2],example:w[3],translation:w[4]}})});return out});
+const bank=GROUPS.map((groups,l)=>{const out={};groups.forEach((g,k)=>{out['c'+k]={id:'c'+k,kind:'crown',group:k,text:g.name};g.words.forEach((w,j)=>{const id='w'+k+'_'+j;out[id]={id,kind:'word',group:k,text:w[0],pos:w[1],meaning:w[2],example:w[3],translation:w[4],contrast:w[5]||'',ipa:w[6]||''}})});return out});
 const wordsCount=l=>GROUPS[l].reduce((n,g)=>n+g.words.length,0);const countFor=(l,g)=>GROUPS[l][g].words.length;
 let profile={level:0,finished:[],stats:{},game:null},s,history=[],selected=null,hintMarks=[],toastTimer=null,gesture=null,suppressClickUntil=0,modalKind='';
 try{const old=JSON.parse(localStorage.getItem(KEY)||'null');if(old&&Number.isInteger(old.level)&&old.level>=0&&old.level<GROUPS.length&&old.stats&&Array.isArray(old.finished)){profile=old}}catch(e){}
