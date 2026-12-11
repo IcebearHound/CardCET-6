@@ -1,0 +1,11 @@
+{
+  "version": "2.0.0",
+  "features": [
+    "semantic rounds",
+    "vocabulary notebook",
+    "IPA and speech",
+    "category results",
+    "safe areas",
+    "update check"
+  ]
+}
