@@ -1,5 +1,5 @@
-const CACHE='cet6-word-solitaire-v2.0.0';
-const FILES=['./','./index.html','./vocabulary-categories.js?v=2.0.0','./manifest.webmanifest','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png'];
+const CACHE='cet6-word-solitaire-v2.0.1';
+const FILES=['./','./index.html','./vocabulary-categories.js?v=2.0.1','./manifest.webmanifest','./icons/icon-180.png','./icons/icon-192.png','./icons/icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll(FILES.map(url=>new Request(url,{cache:'reload'})));await self.skipWaiting()})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('cet6-word-solitaire-')&&key!==CACHE)await caches.delete(key);await self.clients.claim()})()));
 self.addEventListener('fetch',event=>{const request=event.request,url=new URL(request.url);if(request.method!=='GET'||url.origin!==self.location.origin||!request.url.startsWith(self.registration.scope))return;
